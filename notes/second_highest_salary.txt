@@ -1,0 +1,27 @@
+# ✅ Method 1: Using ORDER BY with LIMIT (MySQL, PostgreSQL, SQLite)
+# sql
+
+==============================================
+SELECT DISTINCT salary
+FROM employees
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;
+================================================
+
+# LIMIT 1 OFFSET 1 skips the first highest salary and fetches the next one.
+
+# DISTINCT ensures duplicate salaries don’t mess up the ranking.
+=========================================================================================================================================================================
+✅ Method 2: Using MAX() with a subquery (works in most SQL databases, e.g., Oracle, SQL Server, PostgreSQL, MySQL)
+sql
+==========================================
+SELECT MAX(salary) AS second_highest_salary
+FROM employees
+WHERE salary < (SELECT MAX(salary) FROM employees);
+======================================================
+First finds the maximum salary.
+
+Then selects the maximum of salaries less than that maximum → gives the second largest.
+
+==========================================================================================================================================================================
+

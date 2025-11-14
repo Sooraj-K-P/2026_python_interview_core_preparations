@@ -1,0 +1,27 @@
+-- 1. Create a new database
+CREATE DATABASE company_db;
+
+-- 2. Use the database
+USE company_db;
+
+-- 3. Create a table
+CREATE TABLE employees (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    salary DECIMAL(10,2)
+);
+
+-- 4. Create a user
+CREATE USER 'hr_user'@'localhost' IDENTIFIED BY 'StrongPassword123';
+
+-- 5. Create a role
+CREATE ROLE hr_role;
+
+-- 6. Grant privileges to the role
+GRANT SELECT, INSERT, UPDATE ON company_db.employees TO hr_role;
+
+-- 7. Assign role to user
+GRANT hr_role TO 'hr_user'@'localhost';
+
+-- 8. Activate role for the user (optional)
+SET DEFAULT ROLE hr_role TO 'hr_user'@'localhost';

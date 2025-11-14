@@ -1,0 +1,9 @@
+SELECT salary
+FROM Employee
+ORDER BY salary DESC
+LIMIT 1 OFFSET 2;
+
+
+-- LIMIT = Specifies how many rows to return.
+
+-- OFFSET = Specifies how many rows to skip before starting to return rows.

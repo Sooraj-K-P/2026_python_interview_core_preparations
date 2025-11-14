@@ -1,0 +1,124 @@
+🔹 Main OOP Concepts
+1. Class & Object
+
+Class: A blueprint or template for creating objects.
+
+Object: An instance of a class (created from the blueprint).
+
+👉 Example in Python:
+
+class Car:
+    def __init__(self, brand, color):
+        self.brand = brand
+        self.color = color
+
+# Creating objects (instances)
+car1 = Car("Tesla", "Red")
+car2 = Car("BMW", "Black")
+
+print(car1.brand)  # Tesla
+print(car2.color)  # Black
+
+2. Encapsulation
+
+Binding data (attributes) and methods (functions) into a single unit (the class).
+
+Hides internal details, exposes only what’s necessary.
+
+👉 Example:
+
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance   # private variable
+
+    def deposit(self, amount):
+        self.__balance += amount
+
+    def get_balance(self):
+        return self.__balance
+
+account = BankAccount(1000)
+account.deposit(500)
+print(account.get_balance())  # 1500
+
+
+(Here, __balance is private → can’t be accessed directly.)
+
+3. Inheritance
+
+A class can inherit properties and methods from another class.
+
+Promotes code reuse.
+
+👉 Example:
+
+class Animal:
+    def speak(self):
+        print("This is an animal sound")
+
+class Dog(Animal):  # Dog inherits from Animal
+    def speak(self):
+        print("Woof Woof!")
+
+dog = Dog()
+dog.speak()  # Woof Woof!
+
+4. Polymorphism
+
+One method, many forms → same method name behaves differently depending on the object.
+
+👉 Example:
+
+class Bird:
+    def fly(self):
+        print("Bird is flying")
+
+class Airplane:
+    def fly(self):
+        print("Airplane is flying")
+
+for obj in (Bird(), Airplane()):
+    obj.fly()
+
+
+Output:
+
+Bird is flying
+Airplane is flying
+
+5. Abstraction
+
+Showing only essential features, hiding the internal implementation.
+
+In Python → achieved using abstract classes (abc module).
+
+👉 Example:
+
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+    
+    def area(self):
+        return 3.14 * self.radius * self.radius
+
+circle = Circle(5)
+print(circle.area())  # 78.5
+
+🔹 Summary
+
+Class & Object → Blueprint & Instance
+
+Encapsulation → Hiding data, controlling access
+
+Inheritance → Reuse code by extending classes
+
+Polymorphism → Same method, different behavior
+
+Abstraction → Hiding complexity, showing only essentials
